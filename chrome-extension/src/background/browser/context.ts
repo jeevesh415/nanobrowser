@@ -351,4 +351,32 @@ export default class BrowserContext {
       await page.removeHighlight();
     }
   }
+
+  /**
+   * Detect if a new tab is created while performing an action.
+   * @param action - The action to perform.
+   * @returns A promise that resolves with the result of the action and the ID of the new tab, if any.
+   */
+  public async detectNewTab<T>(action: () => Promise<T>): Promise<{ result: T; newTabId: number | null }> {
+    let newTabId: number | null = null;
+
+    const onCreatedHandler = (tab: chrome.tabs.Tab) => {
+      if (tab.id !== undefined) {
+        newTabId = tab.id;
+      }
+    };
+
+    chrome.tabs.onCreated.addListener(onCreatedHandler);
+
+    try {
+      const result = await action();
+      // Wait a tiny bit for the onCreated event to fire if it hasn't already
+      if (!newTabId) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+      return { result, newTabId };
+    } finally {
+      chrome.tabs.onCreated.removeListener(onCreatedHandler);
+    }
+  }
 }
