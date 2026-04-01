@@ -498,10 +498,9 @@ export default class Page {
 
     // Press modifiers and main key, ensure modifiers are released even if an error occurs.
     try {
-      // Press all modifier keys (e.g., Control, Shift, etc.)
-      for (const modifier of modifiers) {
-        await this._puppeteerPage.keyboard.down(this._convertKey(modifier));
-      }
+      // Press all modifier keys (e.g., Control, Shift, etc.) in parallel
+      await Promise.all(modifiers.map(modifier => this._puppeteerPage!.keyboard.down(this._convertKey(modifier))));
+
       // Press the main key
       // also wait for stable state
       await Promise.all([
@@ -513,14 +512,16 @@ export default class Page {
       logger.error('Failed to send keys:', error);
       throw new Error(`Failed to send keys: ${error instanceof Error ? error.message : String(error)}`);
     } finally {
-      // Release all modifier keys in reverse order regardless of any errors in key press.
-      for (const modifier of [...modifiers].reverse()) {
-        try {
-          await this._puppeteerPage.keyboard.up(this._convertKey(modifier));
-        } catch (releaseError) {
-          logger.error('Failed to release modifier:', modifier, releaseError);
-        }
-      }
+      // Release all modifier keys in parallel regardless of any errors in key press.
+      await Promise.all(
+        modifiers.map(async modifier => {
+          try {
+            await this._puppeteerPage!.keyboard.up(this._convertKey(modifier));
+          } catch (releaseError) {
+            logger.error('Failed to release modifier:', modifier, releaseError);
+          }
+        }),
+      );
     }
   }
 
