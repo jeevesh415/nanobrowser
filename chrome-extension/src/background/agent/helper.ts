@@ -237,7 +237,6 @@ function createAzureChatModel(providerConfig: ProviderConfig, modelConfig: Model
         }),
     // DO NOT pass baseUrl or configuration here
   };
-  // console.log('[createChatModel] Azure args passed to AzureChatOpenAI:', args);
   return new AzureChatOpenAI(args);
 }
 
