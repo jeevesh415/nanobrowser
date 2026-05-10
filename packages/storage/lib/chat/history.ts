@@ -22,10 +22,7 @@ const chatSessionsMetaStorage = createStorage<ChatSessionMetadata[]>(CHAT_SESSIO
 const getSessionMessagesKey = (sessionId: string) => `chat_messages_${sessionId}`;
 
 // Helper function to create storage for a specific session's messages
-const getSessionMessagesStorage = (
-  sessionId: string,
-  config?: { liveUpdate?: boolean },
-) => {
+const getSessionMessagesStorage = (sessionId: string, config?: { liveUpdate?: boolean }) => {
   return createStorage<ChatMessage[]>(getSessionMessagesKey(sessionId), [], {
     storageEnum: StorageEnum.Local,
     liveUpdate: config?.liveUpdate ?? true,

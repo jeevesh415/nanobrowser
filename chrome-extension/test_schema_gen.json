@@ -1,0 +1,467 @@
+{
+  "type": "object",
+  "properties": {
+    "current_state": {
+      "type": "object",
+      "properties": {
+        "evaluation_previous_goal": {
+          "type": "string",
+          "description": "Evaluation of previous goal"
+        },
+        "memory": {
+          "type": "string",
+          "description": "Memory"
+        },
+        "next_goal": {
+          "type": "string",
+          "description": "Next Goal"
+        }
+      },
+      "required": ["evaluation_previous_goal", "memory", "next_goal"],
+      "additionalProperties": false,
+      "description": "Current state of the agent"
+    },
+    "action": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "done": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "success": {
+                    "type": "boolean"
+                  }
+                },
+                "required": ["text", "success"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Complete task"
+          },
+          "search_google": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": ["query"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Search the query in Google in the current tab, the query should be a search query like humans search in Google, concrete and not vague or super long. More the single most important items."
+          },
+          "go_to_url": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "required": ["url"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Navigate to URL in the current tab"
+          },
+          "go_back": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Go back to the previous page"
+          },
+          "wait": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "seconds": {
+                    "type": "integer",
+                    "default": 3,
+                    "description": "amount of seconds"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Wait for x seconds default 3, do NOT use this action unless user asks to wait explicitly"
+          },
+          "click_element": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "index": {
+                    "type": "integer",
+                    "description": "index of the element"
+                  },
+                  "xpath": {
+                    "type": ["string", "null"],
+                    "description": "xpath of the element"
+                  }
+                },
+                "required": ["index"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Click element by index"
+          },
+          "input_text": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "index": {
+                    "type": "integer",
+                    "description": "index of the element"
+                  },
+                  "text": {
+                    "type": "string",
+                    "description": "text to input"
+                  },
+                  "xpath": {
+                    "type": ["string", "null"],
+                    "description": "xpath of the element"
+                  }
+                },
+                "required": ["index", "text"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Input text into an interactive input element"
+          },
+          "switch_tab": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "tab_id": {
+                    "type": "integer",
+                    "description": "id of the tab to switch to"
+                  }
+                },
+                "required": ["tab_id"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Switch to tab by tab id"
+          },
+          "open_tab": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "url to open"
+                  }
+                },
+                "required": ["url"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Open URL in new tab"
+          },
+          "close_tab": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "tab_id": {
+                    "type": "integer",
+                    "description": "id of the tab"
+                  }
+                },
+                "required": ["tab_id"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Close tab by tab id"
+          },
+          "cache_content": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "content to cache"
+                  }
+                },
+                "required": ["content"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Cache what you have found so far from the current page for future use"
+          },
+          "scroll_down": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "amount": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "amount of pixels"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Scroll down the page by pixel amount - if no amount is specified, scroll down one page"
+          },
+          "scroll_up": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "amount": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "amount of pixels"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Scroll up the page by pixel amount - if no amount is specified, scroll up one page"
+          },
+          "send_keys": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "keys": {
+                    "type": "string",
+                    "description": "keys to send"
+                  }
+                },
+                "required": ["keys"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Send strings of special keys like Backspace, Insert, PageDown, Delete, Enter. Shortcuts such as `Control+o`, `Control+Shift+T` are supported as well. This gets used in keyboard press. Be aware of different operating systems and their shortcuts"
+          },
+          "scroll_to_text": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "text": {
+                    "type": "string",
+                    "description": "text to scroll to"
+                  }
+                },
+                "required": ["text"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "If you dont find something which you want to interact with, scroll to it"
+          },
+          "get_dropdown_options": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "index": {
+                    "type": "integer",
+                    "description": "index of the dropdown element"
+                  }
+                },
+                "required": ["index"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Get all options from a native dropdown"
+          },
+          "select_dropdown_option": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "intent": {
+                    "type": "string",
+                    "default": "",
+                    "description": "purpose of this action"
+                  },
+                  "index": {
+                    "type": "integer",
+                    "description": "index of the dropdown element"
+                  },
+                  "text": {
+                    "type": "string",
+                    "description": "text of the option"
+                  }
+                },
+                "required": ["index", "text"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Select dropdown option for interactive element index by the text of the option you want to select"
+          }
+        },
+        "additionalProperties": false,
+        "description": "ActionModel"
+      },
+      "description": "Action"
+    }
+  },
+  "required": ["current_state", "action"],
+  "additionalProperties": false,
+  "description": "AgentOutput",
+  "title": "AgentOutput",
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

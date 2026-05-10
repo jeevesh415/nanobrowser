@@ -25,5 +25,9 @@
   },
   "devDependencies": {
     "@extension/tsconfig": "workspace:*"
+  },
+  "dependencies": {
+    "zod": "3.25.58",
+    "zod-to-json-schema": "^3.24.5"
   }
 }

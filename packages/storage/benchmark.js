@@ -3,13 +3,13 @@ const store = new Map();
 globalThis.chrome = {
   storage: {
     local: {
-      get: async (keys) => {
-        await new Promise((r) => setTimeout(r, 10)); // Simulate async I/O 10ms delay
+      get: async keys => {
+        await new Promise(r => setTimeout(r, 10)); // Simulate async I/O 10ms delay
         const key = keys[0];
         return { [key]: store.get(key) };
       },
-      set: async (items) => {
-        await new Promise((r) => setTimeout(r, 10)); // Simulate async I/O 10ms delay
+      set: async items => {
+        await new Promise(r => setTimeout(r, 10)); // Simulate async I/O 10ms delay
         for (const [key, value] of Object.entries(items)) {
           store.set(key, value);
         }

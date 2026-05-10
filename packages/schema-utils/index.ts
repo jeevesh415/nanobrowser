@@ -1,4 +1,3 @@
-export * from './lib/json_schema';
-export * from './lib/json_gemini';
-export * from './lib/helpers';
-export * from './lib/helper';
+export * from './lib/json_schema.js';
+export * from './lib/helper.js';
+export * from './lib/schemas.js';
